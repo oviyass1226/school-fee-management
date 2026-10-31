@@ -11,6 +11,7 @@ public class Invoice {
     private Student student;
     private String term;
     private InvoiceStatus status;
+    private BigDecimal amountPaid;
     private List<FeeHead> feeHeads;
 
     public Invoice(String invoiceId, Student student, String term) {
@@ -37,6 +38,7 @@ public class Invoice {
         this.student = student;
         this.term = term.trim();
         this.status = InvoiceStatus.UNPAID;
+        this.amountPaid = BigDecimal.ZERO;
         this.feeHeads = new ArrayList<>();
     }
 
@@ -100,5 +102,36 @@ public class Invoice {
         System.out.println("Total: Rs. " + calculateTotal());
         System.out.println("Status: " + status);
     }
+
+    
+public BigDecimal getAmountPaid() {
+    return amountPaid;
+}
+
+public BigDecimal getBalance() {
+    return calculateTotal().subtract(amountPaid);
+}
+
+public void recordPayment(BigDecimal amount) {
+    if (amount == null || amount.compareTo(BigDecimal.ZERO) <= 0) {
+        throw new IllegalArgumentException(
+                "Payment amount must be greater than zero"
+        );
+    }
+
+    if (amount.compareTo(getBalance()) > 0) {
+        throw new IllegalArgumentException(
+                "Payment cannot exceed the outstanding balance"
+        );
+    }
+
+    amountPaid = amountPaid.add(amount);
+
+    if (amountPaid.compareTo(calculateTotal()) == 0) {
+        status = InvoiceStatus.PAID;
+    } else {
+        status = InvoiceStatus.PARTIALLY_PAID;
+    }
+}
 
 }
