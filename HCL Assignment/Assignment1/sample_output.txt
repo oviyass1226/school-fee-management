@@ -1,0 +1,11 @@
+=== Assignment 1: Students Scoring 50 or Above ===
+Total students in collection: 12
+--------------------------------------------------
+ID: S101  | Name: Aarav Sharma     | Marks:  88 | Status: PASS
+ID: S103  | Name: Karthik Verma    | Marks:  72 | Status: PASS
+ID: S104  | Name: Meera Iyer       | Marks:  95 | Status: PASS
+ID: S106  | Name: Ananya Rao       | Marks:  50 | Status: PASS
+ID: S107  | Name: Vikram Patel     | Marks:  64 | Status: PASS
+ID: S109  | Name: Nikhil Joshi     | Marks:  81 | Status: PASS
+ID: S110  | Name: Pooja Menon      | Marks:  57 | Status: PASS
+ID: S111  | Name: Siddharth Gupta  | Marks:  91 | Status: PASS
