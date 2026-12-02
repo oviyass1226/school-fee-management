@@ -1,3 +1,5 @@
+package assignment2;
+
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -126,3 +128,4 @@ public class Assignment2App {
         };
     }
 }
+

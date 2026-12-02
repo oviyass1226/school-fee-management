@@ -1,3 +1,5 @@
+package assignment1;
+
 /**
  * Represents a student with an ID, full name, and marks (0-100).
  */
@@ -14,3 +16,4 @@ public record Student(String id, String name, int marks) {
         }
     }
 }
+

@@ -44,3 +44,4 @@ A Java Stream processes elements from a source collection (`List<Student>`) decl
 - **`Optional<Student>` (Java 8+):** Models potentially absent search results explicitly. Using `.map(...)` and `.orElse(...)` handles missing student IDs (`S999`) gracefully without `null` checks or exceptions.
 - **`switch` Expression (Java 14+):** Maps `marks / 10` directly to letter grades (`A+` through `F`) using arrow labels (`->`), eliminating fall-through bugs and returning a value cleanly.
 - **Text Blocks (`""" ... """`, Java 15+) with `.formatted(...)`:** Preserves multi-line report layout cleanly without escaped `\n` sequences or string concatenation clutter.
+
