@@ -29,16 +29,16 @@ public class Main {
         System.out.println("\n===== ORIGINAL INVOICE =====");
         invoice.displayInvoice();
 
-        // 3. Demonstrate concession strategies
-        ConcessionStrategy concession =
-                new PercentageConcession(new BigDecimal("10"));
+        // 3. Apply concession to invoice
+ConcessionStrategy concession =
+        new PercentageConcession(new BigDecimal("10"));
+invoice.applyConcession(concession);
+System.out.println("\n===== UPDATED INVOICE =====");
+invoice.displayInvoice();
 
-        BigDecimal discountedFee =
-                concession.applyConcession(invoice.calculateTotal());
-
-        System.out.println("\n===== CONCESSION =====");
-        System.out.println("Original Fee: Rs." + invoice.calculateTotal());
-        System.out.println("Fee after 10% concession: Rs." + discountedFee);
+System.out.println("\n===== CONCESSION =====");
+System.out.println("Original Fee: Rs. " + invoice.calculateTotal());
+System.out.println("Discounted Fee: Rs. " + invoice.getFinalAmount());
 
         // 4. Process a payment
         PaymentService paymentService =

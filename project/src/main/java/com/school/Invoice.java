@@ -12,6 +12,7 @@ public class Invoice {
     private String term;
     private InvoiceStatus status;
     private BigDecimal amountPaid;
+    private BigDecimal finalAmount;
     private List<FeeHead> feeHeads;
 
     public Invoice(String invoiceId, Student student, String term) {
@@ -39,6 +40,7 @@ public class Invoice {
         this.term = term.trim();
         this.status = InvoiceStatus.UNPAID;
         this.amountPaid = BigDecimal.ZERO;
+        this.finalAmount = null;
         this.feeHeads = new ArrayList<>();
     }
 
@@ -63,6 +65,22 @@ public class Invoice {
 
         return total;
     }
+    public void applyConcession(ConcessionStrategy strategy) {
+
+    if (strategy == null) {
+        throw new IllegalArgumentException(
+                "Concession strategy cannot be null"
+        );
+    }
+
+    if (amountPaid.compareTo(BigDecimal.ZERO) > 0) {
+        throw new IllegalStateException(
+                "Cannot apply concession after payment"
+        );
+    }
+
+    finalAmount = strategy.applyConcession(calculateTotal());
+}
 
     public String getInvoiceId() {
         return invoiceId;
@@ -99,20 +117,31 @@ public class Invoice {
             );
         }
 
-        System.out.println("Total: Rs. " + calculateTotal());
+        System.out.println("Original Total: Rs. " + calculateTotal());
+        System.out.println("Final Invoice Amount: Rs. " + getFinalAmount());
         System.out.println("Status: " + status);
     }
 
     
+public BigDecimal getBalance() {
+
+    BigDecimal total = (finalAmount != null)
+            ? finalAmount
+            : calculateTotal();
+
+    return total.subtract(amountPaid);
+}
+public BigDecimal getFinalAmount() {
+
+    return (finalAmount != null)
+            ? finalAmount
+            : calculateTotal();
+}
 public BigDecimal getAmountPaid() {
     return amountPaid;
 }
-
-public BigDecimal getBalance() {
-    return calculateTotal().subtract(amountPaid);
-}
-
 public void recordPayment(BigDecimal amount) {
+
     if (amount == null || amount.compareTo(BigDecimal.ZERO) <= 0) {
         throw new IllegalArgumentException(
                 "Payment amount must be greater than zero"
@@ -127,7 +156,7 @@ public void recordPayment(BigDecimal amount) {
 
     amountPaid = amountPaid.add(amount);
 
-    if (amountPaid.compareTo(calculateTotal()) == 0) {
+    if (amountPaid.compareTo(getFinalAmount()) == 0) {
         status = InvoiceStatus.PAID;
     } else {
         status = InvoiceStatus.PARTIALLY_PAID;
