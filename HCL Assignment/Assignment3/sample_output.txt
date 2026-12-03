@@ -1,0 +1,123 @@
+=== Assignment 3: Git Fundamentals and Collaboration — Sample Output ===
+
+[1] Initialize Git Repository & Add README + App
+$ git init -b main
+Initialized empty Git repository in .../student-record-app/.git/
+$ git add README.md StudentRecordApp.java
+$ git commit -m "Initial commit: add StudentRecordApp and README"
+[main (root-commit) c9c91b8] Initial commit: add StudentRecordApp and README
+ 2 files changed, 18 insertions(+)
+ create mode 100644 README.md
+ create mode 100644 StudentRecordApp.java
+
+[2] Create Feature Branch, Implement Feature, Commit & Merge
+$ git checkout -b feature/search-by-id
+Switched to a new branch 'feature/search-by-id'
+$ git add StudentRecordApp.java
+$ git commit -m "Add findById student search feature"
+[feature/search-by-id c6a201a] Add findById student search feature
+ 1 file changed, 6 insertions(+)
+$ git checkout main
+Switched to branch 'main'
+$ git merge --no-ff feature/search-by-id -m "Merge feature/search-by-id into main"
+Merge made by the 'ort' strategy.
+ StudentRecordApp.java | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+[3] Deliberate Merge Conflict & Resolution
+$ git checkout -b feature/banner-title
+$ git add StudentRecordApp.java
+$ git commit -m "Update banner title for 2026 release"
+[feature/banner-title 564ce55] Update banner title for 2026 release
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git checkout main
+$ git checkout -b feature/pass-threshold-banner
+$ git add StudentRecordApp.java
+$ git commit -m "Include pass threshold in report banner"
+[feature/pass-threshold-banner c83984a] Include pass threshold in report banner
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git checkout main
+$ git merge --no-ff feature/banner-title -m "Merge feature/banner-title"
+Merge made by the 'ort' strategy.
+ StudentRecordApp.java | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git merge feature/pass-threshold-banner
+Auto-merging StudentRecordApp.java
+CONFLICT (content): Merge conflict in StudentRecordApp.java
+Automatic merge failed; fix conflicts and then commit the result.
+
+Conflict markers in StudentRecordApp.java:
+<<<<<<< HEAD
+        System.out.println("=== HCL Student Record System (2026) ===");
+=======
+        System.out.println("=== Student Record System [Pass >= 50] ===");
+>>>>>>> feature/pass-threshold-banner
+
+Resolution applied (combined both changes and removed conflict markers):
+        System.out.println("=== HCL Student Record System (2026) [Pass >= 50] ===");
+
+$ git add StudentRecordApp.java
+$ git commit -m "Resolve merge conflict: combine 2026 title and pass threshold"
+[main d3b9f15] Resolve merge conflict: combine 2026 title and pass threshold
+
+[4] Add Java/Maven .gitignore
+$ git add .gitignore
+$ git commit -m "Add Java/Maven .gitignore"
+[main 3277acf] Add Java/Maven .gitignore
+ 1 file changed, 25 insertions(+)
+ create mode 100644 .gitignore
+
+[5] Remote Repository Push & Pull Demonstration
+$ git remote add origin .../student-record-remote.git
+$ git push -u origin main
+branch 'main' set up to track 'origin/main'.
+
+(Collaborator clone commits & pushes README update to origin/main)
+$ git -C student-record-teammate commit -m "Docs: update README from collaborator clone"
+[main 2e05abe] Docs: update README from collaborator clone
+ 1 file changed, 2 insertions(+)
+$ git -C student-record-teammate push origin main
+To .../student-record-remote.git
+   3277acf..2e05abe  main -> main
+
+(Local repo pulls the remote update)
+$ git pull origin main
+From .../student-record-remote
+ * branch            main       -> FETCH_HEAD
+   3277acf..2e05abe  main       -> origin/main
+Updating 3277acf..2e05abe
+Fast-forward
+ README.md | 2 ++
+ 1 file changed, 2 insertions(+)
+
+[6] Commit Graph
+$ git log --oneline --graph --decorate --all -n 12
+* 2e05abe (HEAD -> main, origin/main) Docs: update README from collaborator clone
+* 3277acf Add Java/Maven .gitignore
+*   d3b9f15 Resolve merge conflict: combine 2026 title and pass threshold
+|\
+| * c83984a (feature/pass-threshold-banner) Include pass threshold in report banner
+* |   ea9f9ff Merge feature/banner-title
+|\ \
+| |/
+|/|
+| * 564ce55 (feature/banner-title) Update banner title for 2026 release
+|/
+*   36b49e4 Merge feature/search-by-id into main
+|\
+| * c6a201a (feature/search-by-id) Add findById student search feature
+|/
+* c9c91b8 Initial commit: add StudentRecordApp and README
+
+[7] StudentRecordApp Program Output
+$ javac --release 21 -d out StudentRecordApp.java
+$ java -cp out StudentRecordApp
+=== HCL Student Record System (2026) [Pass >= 50] ===
+S101 - Aarav Sharma (88, PASS)
+S102 - Diya Nair (45, FAIL)
+S103 - Karthik Verma (72, PASS)
+S104 - Meera Iyer (95, PASS)
+Lookup S102: Diya Nair
