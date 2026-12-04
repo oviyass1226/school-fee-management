@@ -1,0 +1,63 @@
+=== 1. Compile & Run PaymentDemo (javac -Xlint:all --release 21) ===
+=== 1. Polymorphic Overloaded pay() Calls ===
+Processing Visa card (**** 4821) for 4500.00...
+  [TXN-101] Settled INR 4500.00 (Standard payment)
+Processing UPI transfer from diya@okaxis for 1800.00...
+  [TXN-102] Settled INR 1800.00 (Note: Tuition Fee - Term 1)
+Collecting cash at counter DESK-02 for 1200.00...
+  [TXN-103] Settled INR 1000.00 (Discount 200.00 applied)
+
+=== 2. Refundable Interface Capability Check ===
+TXN-101 supports partial refund: true
+  -> Card refund of 500.00 initiated to **** 4821 [TXN-101]
+TXN-102 supports partial refund: true
+  -> Instant UPI refund of 500.00 sent to diya@okaxis [TXN-102]
+TXN-103 (Cash) does not support automated electronic refund.
+
+=== 2. Pair Git Exercise: Merge Conflict & Resolution ===
+$ git merge --no-ff feature/student-a-card
+Merge made by the 'ort' strategy.
+ PaymentPolicy.java | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git merge feature/student-b-upi
+Auto-merging PaymentPolicy.java
+CONFLICT (content): Merge conflict in PaymentPolicy.java
+Automatic merge failed; fix conflicts and then commit the result.
+--- Conflict markers ---
+<<<<<<< HEAD
+ï»¿public class PaymentPolicy { String mode = "Gateway Mode: Card Processing Enabled"; }
+=======
+ï»¿public class PaymentPolicy { String mode = "Gateway Mode: UPI Instant Pay Enabled"; }
+>>>>>>> feature/student-b-upi
+--- Resolution commit ---
+[main 0c447f3] Resolve merge conflict: enable Card + UPI
+
+=== 3. Rebase Second Branch onto main ===
+$ git checkout feature/student-b-audit-log && git rebase main
+git : Rebasing (1/1)
+At line:47 char:15
++ $rebaseOut = (git rebase main 2>&1 | Out-String).TrimEnd()
++               ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Rebasing (1/1):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Successfully rebased and updated refs/heads/feature/student-b-audit-log.
+$ git checkout main && git merge feature/student-b-audit-log
+Updating 0c447f3..a9dd496
+Fast-forward
+ AuditLogger.java | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 AuditLogger.java
+
+=== 4. Git Log Graph ===
+* a9dd496 (HEAD -> main, feature/student-b-audit-log) Student B: add AuditLogger on second branch
+*   0c447f3 Resolve merge conflict: enable Card + UPI
+|\  
+| * b67b36b (feature/student-b-upi) Student B: enable UPI processing
+* |   bcab47a Merge feature/student-a-card
+|\ \  
+| |/  
+|/|   
+| * 513602b (feature/student-a-card) Student A: enable Card processing
+|/  
+* 673c8f4 Initial baseline: PaymentPolicy
