@@ -1,0 +1,13 @@
+1. ArrayList catalogue (with duplicate): [Effective Java, Clean Code, Design Patterns, Effective Java, Java Concurrency]
+2. LinkedHashSet de-duplicated        : [Effective Java, Clean Code, Design Patterns, Java Concurrency]
+3. ArrayDeque FIFO next served        : Student-Aarav | remaining: [Student-Diya, Student-Karthik]
+4. PriorityQueue (faculty-first) order:
+   - Dr. Nair (faculty=true)
+   - Prof. Iyer (faculty=true)
+   - Student-Meera (faculty=false)
+   - Student-Rohan (faculty=false)
+5. After Iterator.remove() (on-time loans): [Aarav, Pooja]
+
+6. Benchmark (20000 elements, checksum=199990000/199990000):
+   Head insert add(0, i) -> ArrayList: 34 ms | LinkedList: 3 ms
+   Random access get(i)  -> ArrayList: 1 ms | LinkedList: 228 ms
