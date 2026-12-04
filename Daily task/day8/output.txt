@@ -1,0 +1,16 @@
+1. HashMap lookup E104: E104 | Meera Iyer      | Engineering | 125000.00
+2. Department frequency (merge): {Engineering=4, Finance=2, HR=2}
+3. TreeMap Department Report:
+   Engineering (4): [Rohan Das, Aarav Sharma, Meera Iyer, Ananya Rao]
+   Finance (2): [Sneha Kulkarni, Vikram Patel]
+   HR (2): [Diya Nair, Karthik Verma]
+4. Sorted by Comparable (id): [E101, E102, E103, E104, E105, E106, E107, E108]
+5. Top-5 Salaries (Comparator chain):
+   E104 | Meera Iyer      | Engineering | 125000.00
+   E101 | Aarav Sharma    | Engineering | 115000.00
+   E106 | Ananya Rao      | Engineering | 98000.00
+   E105 | Rohan Das       | Engineering | 92000.00
+   E107 | Vikram Patel    | Finance     | 88000.00
+
+6. Missing hashCode() bug lookup: null
+   Fixed equals+hashCode lookup : Found!
