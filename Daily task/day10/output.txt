@@ -1,0 +1,26 @@
+=== 1. StackOverflowError Depth ===
+-Xss256k -> StackOverflowError caught at depth = 2923
+-Xss1m   -> StackOverflowError caught at depth = 21440
+
+=== 2. OutOfMemoryError (-Xmx64m) ===
+Exception in thread "main" java.lang.OutOfMemoryError: Java heap space
+	at MemoryLab.main(MemoryLab.java:34)
+
+=== 3. String += vs StringBuilder ===
+String += (20000 chars, len=20000): 75 ms
+StringBuilder (20000 chars, len=20000): 2 ms
+
+=== 4. Integer Cache == Pitfall ===
+Integer 127 == 127 : true (cached in [-128..127])
+Integer 128 == 128 : false (outside cache -> distinct objects)
+Integer 128 equals : true
+
+=== 5. -Xlog:gc Sample Output (first 8 lines) ===
+[0.010s][info][gc] Using G1
+[0.043s][info][gc] GC(0) Pause Young (Concurrent Start) (G1 Humongous Allocation) 1M->1M(10M) 1.810ms
+[0.043s][info][gc] GC(1) Concurrent Mark Cycle
+[0.046s][info][gc] GC(1) Pause Remark 11M->11M(14M) 0.797ms
+[0.048s][info][gc] GC(1) Pause Cleanup 15M->15M(18M) 0.031ms
+[0.048s][info][gc] GC(1) Concurrent Mark Cycle 5.061ms
+[0.062s][info][gc] GC(2) Pause Young (Prepare Mixed) (G1 Humongous Allocation) (Evacuation Failure: Allocation) 61M->61M(64M) 1.514ms
+[0.066s][info][gc] GC(3) Pause Full (G1 Compaction Pause) 61M->61M(64M) 4.195ms
