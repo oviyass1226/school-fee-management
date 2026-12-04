@@ -1,0 +1,6 @@
+1. Revenue by Category: {Electronics=639398.2541080059, Books=728823.037347359, Home=627050.052340297, Fitness=622679.1301966554}
+2. Top 3 Customers: [Aarav=366316.4576375009, Sneha=365494.0698820952, Vikram=354496.2359009964]
+3. Partitioned by completed: {false=194, true=806}
+4. Average Basket Size: 2617.95
+5. Products: Dumbbells, Headphones, Keyboard, Lamp, Monitor, Novel
+6. CPU-heavy map -> Sequential: 61 ms (2619524.33) | Parallel: 11 ms (2619524.33)

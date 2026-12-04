@@ -1,87 +1,18 @@
-Day 14 – Concession Integration
+# Day 14 — Streams API (Sales Analytics)
 
-Objective
+## Topic
+Streams API (`groupingBy`, `summingDouble`, `partitioningBy`, `joining`, Sequential vs Parallel)
 
-Integrate the concession strategy directly into the invoice so that discounted amounts are considered during payment processing.
+## Daily Hands-on Task
+- Implemented [`SalesAnalyticsApp.java`](required%20files/SalesAnalyticsApp.java) over 1,000 generated orders computing category revenue, top 3 customers, status partitioning, average basket size, distinct sorted product list, and sequential vs parallel CPU-heavy timings.
+- Captured actual execution output in [`output.txt`](output.txt).
 
-Tasks Completed
+## Deliverable
+- [`required files/SalesAnalyticsApp.java`](required%20files/SalesAnalyticsApp.java)
+- [`output.txt`](output.txt)
 
-1. Updated Invoice Class
+## Git Commit
+`day-14: streams-api`
 
-Added a finalAmount variable to store the discounted invoice amount.
-
-Initialized finalAmount in the Invoice constructor.
-
-Added the applyConcession() method.
-
-Added validation to prevent null concession strategies.
-
-Prevented concessions from being applied after a payment has been made.
-
-2. Updated Invoice Calculations
-
-Updated getBalance() to calculate the balance using the discounted amount when available.
-
-Added getFinalAmount() to retrieve the actual invoice amount.
-
-Updated recordPayment() to check the payment status against the final invoice amount.
-
-Updated displayInvoice() to display the original and final invoice amounts.
-
-3. Main Application Integration
-
-Updated Main.java to apply a percentage-based concession directly to the invoice.
-
-Integrated the discounted amount with the existing payment service.
-
-Verified that payment processing uses the discounted invoice amount.
-
-Example
-
-Description
-
-Amount
-
-Tuition Fee
-
-Rs. 20,000
-
-Transport Fee
-
-Rs. 5,000
-
-Original Total
-
-Rs. 25,000
-
-10% Concession
-
-Rs. 2,500
-
-Final Invoice Amount
-
-Rs. 22,500
-
-Amount Paid
-
-Rs. 5,000
-
-Outstanding Balance
-
-Rs. 17,500
-
-Concepts Learned
-
-Applying interfaces through the Strategy Design Pattern.
-
-Updating object state.
-
-Using BigDecimal for financial calculations.
-
-Integrating concession calculations with payment processing.
-
-Validating business rules.
-
-Outcome
-
-Successfully integrated concession calculations with invoice and payment processing. The discounted invoice amount is now used to calculate outstanding balances and payment status.
+## Done When
+- All 5 stream analytics queries and sequential vs parallel timings run and are recorded in `output.txt`
