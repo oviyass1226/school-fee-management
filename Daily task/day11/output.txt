@@ -1,0 +1,3 @@
+Registered students: [Student[id=S101, name=Aarav Sharma, grade=10-A, gpa=8.90], Student[id=S102, name=Diya Nair, grade=10-B, gpa=9.40]]
+Find S101: Aarav Sharma
+Find S999: Not Found

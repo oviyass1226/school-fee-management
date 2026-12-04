@@ -1,58 +1,21 @@
-# Day 11 – Concession Strategy
+# Day 11 — AI Integration in Core Java (Prompt & Review Drill)
 
-## Objective
-Implement a concession system using the Strategy Design Pattern to support percentage-based and fixed-amount concessions.
+## Topic
+AI-Assisted Code Generation & Critical Code Review
 
-## Tasks Completed
+## Daily Hands-on Task
+- Compared a vague prompt vs a specific prompt for generating [`Student.java`](required%20files/Student.java).
+- Generated and reviewed [`StudentService.java`](required%20files/StudentService.java), logging and fixing 5 defects in [`prompt_and_review_log.md`](required%20files/prompt_and_review_log.md).
+- Compiled and ran `StudentService`, capturing output in [`output.txt`](output.txt).
 
-### 1. Created `ConcessionStrategy` Interface
-- Created a common interface named `ConcessionStrategy`.
-- Declared the `applyConcession()` method to calculate the fee after applying a concession.
+## Deliverable
+- [`required files/Student.java`](required%20files/Student.java)
+- [`required files/StudentService.java`](required%20files/StudentService.java)
+- [`required files/prompt_and_review_log.md`](required%20files/prompt_and_review_log.md)
+- [`output.txt`](output.txt)
 
-### 2. Implemented `PercentageConcession`
-- Created a class that implements `ConcessionStrategy`.
-- Calculates the concession based on a percentage of the original fee.
-- Validates that the percentage is between 0 and 100.
+## Git Commit
+`day-11: ai-integration-core-java`
 
-**Example:**
-- Original fee: ₹20,000
-- Concession: 10%
-- Final fee: ₹18,000
-
-### 3. Implemented `FixedConcession`
-- Created a class that implements `ConcessionStrategy`.
-- Deducts a fixed amount from the original fee.
-- Validates the concession amount and prevents the concession from exceeding the original fee.
-
-**Example:**
-- Original fee: ₹20,000
-- Concession: ₹2,000
-- Final fee: ₹18,000
-
-### 4. Added Unit Tests
-Created `ConcessionStrategyTest.java` to test:
-- Percentage concession calculation.
-- Fixed concession calculation.
-- Rejection of percentages above 100.
-- Rejection of fixed concessions greater than the original fee.
-
-### 5. Validation
-- Executed `mvn test` successfully.
-- Confirmed that the new concession tests and existing project tests pass.
-
-## Concepts Learned
-- Strategy Design Pattern.
-- Java interfaces and implementation.
-- Method overriding using `@Override`.
-- `BigDecimal` for monetary calculations.
-- Input validation and exception handling.
-- Unit testing with JUnit 5.
-
-## Files Created
-- `ConcessionStrategy.java`
-- `PercentageConcession.java`
-- `FixedConcession.java`
-- `ConcessionStrategyTest.java`
-
-## Outcome
-Successfully implemented and tested percentage-based and fixed-amount concessions for the School Fee Management System.
+## Done When
+- Vague vs specific prompt comparison and >= 5 fixed `StudentService` issues documented and verified
