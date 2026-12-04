@@ -1,0 +1,31 @@
+=== Monthly Usage Analyser (12 Months) ===
+Jan : 120 units | Grade: A | Bill: 420.00
+Feb : 145 units | Grade: A | Bill: 507.50
+Mar : 180 units | Grade: B | Bill: 675.00
+Apr : 260 units | Grade: B | Bill: 1075.00
+May : 340 units | Grade: C | Bill: 1565.00
+Jun : 410 units | Grade: C | Bill: 2072.50
+Jul : 465 units | Grade: D | Bill: 2471.25
+Aug : 430 units | Grade: C | Bill: 2217.50
+Sep : 310 units | Grade: C | Bill: 1347.50
+Oct : 220 units | Grade: B | Bill: 875.00
+Nov : 160 units | Grade: B | Bill: 575.00
+Dec : 135 units | Grade: A | Bill: 472.50
+------------------------------------------
+Total Usage          : 3175 units
+Integer Division Avg : 264 units (truncated)
+Cast Double Average  : 264.58 units (int cast: 264)
+Max Usage            : 465 units (Jul)
+Min Usage            : 120 units (Jan)
+Overall Char Grade   : B
+
+=== Overflow Demonstration & long Fix ===
+Township Houses      : 1000000
+32-bit int (overflow): -1119967296 units (incorrect wrap-around)
+64-bit long (fixed)  : 3175000000 units
+
+=== 2-D Array Analysis (3 Houses x 12 Months) ===
+House 1 -> Total: 3175 | Avg: 264.58 | Max: 465 | Min: 120 | Grade: B
+House 2 -> Total: 1715 | Avg: 142.92 | Max: 210 | Min:  95 | Grade: A
+House 3 -> Total: 4945 | Avg: 412.08 | Max: 540 | Min: 310 | Grade: C
+Combined 3-House Usage (long): 9835 units
