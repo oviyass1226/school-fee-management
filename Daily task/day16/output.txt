@@ -1,0 +1,4 @@
+1. Sequential min=1249.00 in 3303 ms
+2. ExecutorService min=1249.00 in 1207 ms
+   Handled failure with exceptionally: Supplier-B timed out!
+3. CompletableFuture.allOf min=1299.00 in 1214 ms
