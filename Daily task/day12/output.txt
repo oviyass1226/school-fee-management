@@ -1,0 +1,10 @@
+=== Flow 1: Invoice Generated ===
+Invoice: INV-2026-001 | Student: Aarav Sharma (Grade 8)
+  - Tuition Fee     : 25000.00
+  - Transport Fee   : 6000.00
+  - Library Fee     : 1500.00
+Total Payable: 32500.00 | Status: UNPAID
+
+=== Flow 2: Payment & Receipt ===
+Receipt #RCP-9001 | Date: 2026-12-04T09:58:20
+  Paid: 20000.00 | Remaining Balance: 12500.00 | Status: PARTIALLY_PAID

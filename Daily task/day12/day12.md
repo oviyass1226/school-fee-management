@@ -1,61 +1,20 @@
-# Day 12 – Payment Processing and Receipt Generation
+# Day 12 — Assessment 1 (A1 Core Java Practical)
 
-## Objective
-Implement payment processing, invoice payment tracking, and receipt generation in the School Fee Management System.
+## Topic
+3-Hour Practical — School Fee Management Console App (2 Core Flows in Plain Java)
 
-## Tasks Completed
+## Daily Hands-on Task
+- Implemented [`SchoolFeeConsoleApp.java`](required%20files/SchoolFeeConsoleApp.java) in plain Java (`BigDecimal` arithmetic, immutable records, validation):
+  - **Flow 1:** Student Registration & Itemized Invoice Generation
+  - **Flow 2:** Payment Processing, Balance Update & Receipt Generation
+- Captured actual execution output in [`output.txt`](output.txt).
 
-### 1. Payment Processor
-- Created the `PaymentProcessor` interface.
-- Implemented `MockPaymentProcessor` to simulate successful payments.
-- Added validation to reject null, zero, and negative payment amounts.
+## Deliverable
+- [`required files/SchoolFeeConsoleApp.java`](required%20files/SchoolFeeConsoleApp.java)
+- [`output.txt`](output.txt)
 
-### 2. Payment Service
-- Created `PaymentService` to coordinate payment processing.
-- Connected the payment processor to invoice payment tracking.
-- Prevented payments that exceed the outstanding invoice balance.
+## Git Commit
+`day-12: assessment-1`
 
-### 3. Invoice Payment Tracking
-- Added `amountPaid` to track the amount paid.
-- Added `getBalance()` to calculate the remaining fee.
-- Added `recordPayment()` to update the invoice after a successful payment.
-- Updated invoice status to `PARTIALLY_PAID` or `PAID` as appropriate.
-
-### 4. Receipt Generation
-- Created the `Receipt` class using the Builder Design Pattern.
-- Stored receipt ID, invoice ID, payment amount, and payment date.
-- Generated a receipt after each successful payment.
-- Added `getReceipts()` to retrieve a copy of the receipt list.
-
-### 5. Unit Testing
-Created and updated JUnit tests for:
-- Valid and invalid payments.
-- Partial and full payments.
-- Rejection of payments exceeding the outstanding balance.
-- Receipt creation and validation.
-- Receipt generation after successful payment.
-
-### 6. Validation
-- Executed `mvn test` successfully.
-- Confirmed that the existing tests and new payment and receipt tests pass.
-
-## Concepts Learned
-- Java interfaces and implementation.
-- Service-layer design.
-- Exception handling with a custom checked exception.
-- `BigDecimal` for monetary calculations.
-- Invoice balance and payment status management.
-- Builder Design Pattern.
-- JUnit 5 unit testing.
-
-## Files Created
-- `PaymentProcessor.java`
-- `MockPaymentProcessor.java`
-- `PaymentService.java`
-- `Receipt.java`
-- `MockPaymentProcessorTest.java`
-- `PaymentServiceTest.java`
-- `ReceiptTest.java`
-
-## Outcome
-Successfully implemented mock payment processing, invoice payment tracking, and receipt generation with passing automated tests.
+## Done When
+- Console app compiles and runs both core School Fee Management flows cleanly
