@@ -1,0 +1,18 @@
+=== 1. Sealed Shapes & Pattern-Matching Switch ===
+  Circle[radius=3.0] -> area = 28.27
+  Rectangle[width=4.0, height=5.0] -> area = 20.00
+  Triangle[base=6.0, height=4.0] -> area = 12.00
+
+=== 2. Immutable List.of UnsupportedOperationException ===
+  Caught UnsupportedOperationException on List.of().add(...)
+
+=== 3. String strip() & isBlank() ===
+  Cleaned name : 'Aarav Sharma'
+  isBlank()    : true
+
+=== 4. Invoice Email (Text Block) ===
+Subject: Fee Invoice #INV-2026-01
+Dear Aarav Sharma,
+Your term fee of INR 25000.00 is due on 2026-12-15.
+Regards, Accounts Office
+
