@@ -1,15 +1,24 @@
-# Day 9 – Invoice Factory and Repository
+# Day 9 — Generics & Try-With-Resources
 
-## Work Completed
-- Created `InvoiceFactory` to centralize invoice creation.
-- Created `InvoiceRepository` using `Map<String, Invoice>`.
-- Implemented invoice storage and retrieval by invoice ID.
-- Added validation for null invoices, duplicate IDs, and empty IDs.
-- Added JUnit tests for invoice creation and repository operations.
+## Topic
+Generics (`Pair<K,V>`, Bounded Type Parameters, Wildcards) + `AutoCloseable` & `try-with-resources`
 
-## Testing
-- Ran `mvn clean test`.
-- Build successful.
+## TOC Sub-topics Covered
+- Generic class `Pair<K,V>` and bounded class `Box<T extends Number>`
+- Generic method `<T extends Comparable<T>> T max(List<T>)`
+- Upper-bounded (`? extends Number`) and lower-bounded (`? super Integer`) wildcards
+- Reading `products.csv` with `try-with-resources` and custom `AutoCloseable` LIFO close order
 
-## Outcome
-Invoices can be created through a factory and stored and retrieved using their invoice IDs.
+## Daily Hands-on Task
+- Implemented [`GenericToolkitApp.java`](required%20files/GenericToolkitApp.java) with [`products.csv`](required%20files/products.csv) and captured output in [`output.txt`](output.txt).
+
+## Deliverable
+- [`required files/GenericToolkitApp.java`](required%20files/GenericToolkitApp.java)
+- [`required files/products.csv`](required%20files/products.csv)
+- [`output.txt`](output.txt)
+
+## Git Commit
+`day-9: generics`
+
+## Done When
+- Generic Toolkit compiles and runs cleanly, reading `products.csv` and showing LIFO `AutoCloseable` close order

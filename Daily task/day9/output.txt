@@ -1,0 +1,17 @@
+1. Pair<K,V>: Pair[key=Java, value=21] | Box<Double>: 1999.99
+2. Generic max(strings): Orange
+3. Wildcard sumNumbers : 60.5
+4. Lower-bounded addDefaultIds: [101, 102]
+
+5. Reading products.csv with try-with-resources:
+   id,name,price
+   P101,Mechanical Keyboard,3499.00
+   P102,USB-C Hub,1299.50
+   P103,27-inch Monitor,18999.00
+
+6. Custom AutoCloseable close order (LIFO):
+  Opened: DB-Connection
+  Opened: File-Stream
+  Using resources: DB-Connection & File-Stream
+  Closed: File-Stream
+  Closed: DB-Connection
