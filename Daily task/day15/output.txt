@@ -1,0 +1,7 @@
+Subscription : SUB-101 (Aarav Sharma)
+Start Date   : 2026-11-14
+Expiry Date  : 2026-12-14 (Days remaining: 10)
+Grace Ends   : 2026-12-21
+IST Time     : 2026-12-04T09:59:33 IST
+UTC Time     : 2026-12-04T04:29:33 UTC
+Handled orElseThrow: Subscription not found: SUB-999
