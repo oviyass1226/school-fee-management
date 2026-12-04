@@ -1,0 +1,177 @@
+=== 1. Compile with javac (no IDE) ===
+$ javac --release 21 -d out PlatformInfo.java
+(Compiled with 0 errors and 0 warnings)
+
+=== 2. Run with java ===
+$ java -cp out PlatformInfo
+=== Java Platform Information ===
+java.version : 27
+java.vendor  : Oracle Corporation
+java.vm.name : Java HotSpot(TM) 64-Bit Server VM
+os.name      : Windows 11
+os.arch      : amd64
+processors   : 12
+max heap     : 3145728000 bytes (3000.00 MB)
+total heap   : 10485760 bytes (10.00 MB)
+free heap    : 9219944 bytes (8.79 MB)
+
+=== 3. Inspect Bytecode with javap -c ===
+$ javap -c -cp out PlatformInfo
+Compiled from "PlatformInfo.java"
+public class PlatformInfo {
+  public PlatformInfo();
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static void main(java.lang.String[]);
+    Code:
+         0: invokestatic  #7                  // Method java/lang/Runtime.getRuntime:()Ljava/lang/Runtime;
+         3: astore_1
+         4: ldc           #13                 // String java.version
+         6: invokestatic  #15                 // Method java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+         9: astore_2
+        10: ldc           #21                 // String java.vendor
+        12: invokestatic  #15                 // Method java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+        15: astore_3
+        16: ldc           #23                 // String java.vm.name
+        18: invokestatic  #15                 // Method java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+        21: astore        4
+        23: ldc           #25                 // String os.name
+        25: invokestatic  #15                 // Method java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+        28: astore        5
+        30: ldc           #27                 // String os.arch
+        32: invokestatic  #15                 // Method java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+        35: astore        6
+        37: aload_1
+        38: invokevirtual #29                 // Method java/lang/Runtime.availableProcessors:()I
+        41: istore        7
+        43: aload_1
+        44: invokevirtual #33                 // Method java/lang/Runtime.maxMemory:()J
+        47: lstore        8
+        49: aload_1
+        50: invokevirtual #37                 // Method java/lang/Runtime.totalMemory:()J
+        53: lstore        10
+        55: aload_1
+        56: invokevirtual #40                 // Method java/lang/Runtime.freeMemory:()J
+        59: lstore        12
+        61: getstatic     #43                 // Field java/lang/System.out:Ljava/io/PrintStream;
+        64: ldc           #47                 // String === Java Platform Information ===
+        66: invokevirtual #49                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+        69: getstatic     #43                 // Field java/lang/System.out:Ljava/io/PrintStream;
+        72: aload_2
+        73: invokedynamic #55,  0             // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        78: invokevirtual #49                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+        81: getstatic     #43                 // Field java/lang/System.out:Ljava/io/PrintStream;
+        84: aload_3
+        85: invokedynamic #58,  0             // InvokeDynamic #1:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        90: invokevirtual #49                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+        93: getstatic     #43                 // Field java/lang/System.out:Ljava/io/PrintStream;
+        96: aload         4
+        98: invokedynamic #59,  0             // InvokeDynamic #2:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       103: invokevirtual #49                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+       106: getstatic     #43                 // Field java/lang/System.out:Ljava/io/PrintStream;
+       109: aload         5
+       111: invokedynamic #60,  0             // InvokeDynamic #3:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       116: invokevirtual #49                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+       119: getstatic     #43                 // Field java/lang/System.out:Ljava/io/PrintStream;
+       122: aload         6
+       124: invokedynamic #61,  0             // InvokeDynamic #4:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       129: invokevirtual #49                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+       132: getstatic     #43                 // Field java/lang/System.out:Ljava/io/PrintStream;
+       135: iload         7
+       137: invokedynamic #62,  0             // InvokeDynamic #5:makeConcatWithConstants:(I)Ljava/lang/String;
+       142: invokevirtual #49                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+       145: getstatic     #43                 // Field java/lang/System.out:Ljava/io/PrintStream;
+       148: ldc           #65                 // String max heap     : %d bytes (%.2f MB)%n
+       150: iconst_2
+       151: anewarray     #2                  // class java/lang/Object
+       154: dup
+       155: iconst_0
+       156: lload         8
+       158: invokestatic  #67                 // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+       161: aastore
+       162: dup
+       163: iconst_1
+       164: lload         8
+       166: l2d
+       167: ldc2_w        #75                 // double 1048576.0d
+       170: ddiv
+       171: invokestatic  #77                 // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+       174: aastore
+       175: invokevirtual #82                 // Method java/io/PrintStream.printf:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/io/PrintStream;
+       178: pop
+       179: getstatic     #43                 // Field java/lang/System.out:Ljava/io/PrintStream;
+       182: ldc           #86                 // String total heap   : %d bytes (%.2f MB)%n
+       184: iconst_2
+       185: anewarray     #2                  // class java/lang/Object
+       188: dup
+       189: iconst_0
+       190: lload         10
+       192: invokestatic  #67                 // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+       195: aastore
+       196: dup
+       197: iconst_1
+       198: lload         10
+       200: l2d
+       201: ldc2_w        #75                 // double 1048576.0d
+       204: ddiv
+       205: invokestatic  #77                 // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+       208: aastore
+       209: invokevirtual #82                 // Method java/io/PrintStream.printf:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/io/PrintStream;
+       212: pop
+       213: getstatic     #43                 // Field java/lang/System.out:Ljava/io/PrintStream;
+       216: ldc           #88                 // String free heap    : %d bytes (%.2f MB)%n
+       218: iconst_2
+       219: anewarray     #2                  // class java/lang/Object
+       222: dup
+       223: iconst_0
+       224: lload         12
+       226: invokestatic  #67                 // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+       229: aastore
+       230: dup
+       231: iconst_1
+       232: lload         12
+       234: l2d
+       235: ldc2_w        #75                 // double 1048576.0d
+       238: ddiv
+       239: invokestatic  #77                 // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+       242: aastore
+       243: invokevirtual #82                 // Method java/io/PrintStream.printf:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/io/PrintStream;
+       246: pop
+       247: return
+}
+
+=== 4. Run with -verbose:class (PlatformInfo class loading lines + summary) ===
+$ java -verbose:class -cp out PlatformInfo
+Total class-load / output lines emitted: 918
+--- First 15 lines ---
+[0.015s][info][class,load] java.lang.Object source: shared objects file
+[0.015s][info][class,load] java.io.Serializable source: shared objects file
+[0.015s][info][class,load] java.lang.Comparable source: shared objects file
+[0.015s][info][class,load] java.lang.CharSequence source: shared objects file
+[0.015s][info][class,load] java.lang.constant.Constable source: shared objects file
+[0.015s][info][class,load] java.lang.constant.ConstantDesc source: shared objects file
+[0.015s][info][class,load] java.lang.String source: shared objects file
+[0.015s][info][class,load] java.lang.reflect.AnnotatedElement source: shared objects file
+[0.015s][info][class,load] java.lang.reflect.GenericDeclaration source: shared objects file
+[0.015s][info][class,load] java.lang.reflect.Type source: shared objects file
+[0.015s][info][class,load] java.lang.invoke.TypeDescriptor source: shared objects file
+[0.015s][info][class,load] java.lang.invoke.TypeDescriptor$OfField source: shared objects file
+[0.015s][info][class,load] java.lang.Class source: shared objects file
+[0.015s][info][class,load] java.lang.Cloneable source: shared objects file
+[0.015s][info][class,load] java.lang.ClassLoader source: shared objects file
+--- Filtered PlatformInfo & Program Output lines ---
+[0.022s][info][class,load] java.nio.HeapByteBuffer source: shared objects file
+[0.027s][info][class,load] PlatformInfo source: file:/C:/Users/ACER/AppData/Local/Temp/day1_out/
+[0.027s][info][class,load] java.nio.HeapCharBuffer source: shared objects file
+java.version : 27
+java.vendor  : Oracle Corporation
+java.vm.name : Java HotSpot(TM) 64-Bit Server VM
+os.name      : Windows 11
+os.arch      : amd64
+processors   : 12
+max heap     : [0.043s][info][class,load] java.text.DecimalFormatSymbols source: shared objects file
+total heap   : 10485760 bytes (10.00 MB)
+free heap    : 9219944 bytes (8.79 MB)
