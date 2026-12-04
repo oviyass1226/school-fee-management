@@ -1,36 +1,18 @@
-# Day 13 – Final Integration and Testing
+# Day 13 — Functional Programming
 
-## Objective
-Complete the School Fee Management System by integrating payment processing, receipts, concession strategies, and defaulter tracking.
+## Topic
+Functional Interfaces (`Predicate`, `Function`, `Consumer`, `Supplier`) & Method References
 
-## Tasks Completed
-- Implemented a FIFO queue to track unpaid invoices.
-- Prevented duplicate invoices from being added to the queue.
-- Added validation for null invoices and excluded paid invoices.
-- Integrated student details, invoice creation, and fee calculation into `Main.java`.
-- Demonstrated percentage-based concessions.
-- Integrated mock payment processing and invoice balance updates.
-- Generated payment receipts after successful payments.
-- Displayed outstanding invoice balances and defaulter information.
-- Created unit tests for defaulter queue operations.
-- Ran the Maven test suite and verified the console application.
-- Updated project documentation.
+## Daily Hands-on Task
+- Implemented [`ProductFilterEngine.java`](required%20files/ProductFilterEngine.java) using composed `Predicate` filters (`inStock.and(isElectronics).and(under3000)`), `Function.andThen` chains, `Consumer` (`System.out::println`), `Supplier` default factory, and method references (`Product::inStock`, `Product::isElectronics`, `Product::summaryLine`, `System.out::println`).
+- Captured actual execution output in [`output.txt`](output.txt).
 
-## Concepts Used
-- Object-oriented programming
-- Interfaces and strategy pattern
-- Exception handling
-- Java Collections Framework (`List`, `Set`, `Map`, and `Queue`)
-- `BigDecimal` for monetary calculations
-- JUnit testing
-- Maven build management
-- Git and GitHub version control
+## Deliverable
+- [`required files/ProductFilterEngine.java`](required%20files/ProductFilterEngine.java)
+- [`output.txt`](output.txt)
 
-## Final Outcome
-The console application demonstrates student fee management, invoice generation, mock payments, receipt creation, concession calculations, and unpaid invoice tracking.
+## Git Commit
+`day-13: functional-programming`
 
-## Limitations
-- Data is stored in memory.
-- The payment processor is a mock implementation.
-- The displayed concession is not yet applied to the invoice balance.
-- No graphical frontend or database persistence is included.
+## Done When
+- Product Filter Engine compiles and runs cleanly with composed functional interfaces and method references

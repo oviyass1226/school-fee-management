@@ -1,0 +1,5 @@
+=== Filtered Electronics (In Stock, <= 3000) ===
+[MATCH] USB-C Hub            | Electronics  | INR  1299.00 | InStock=true
+[MATCH] Webcam HD            | Electronics  | INR  1999.00 | InStock=true
+
+Fallback Supplier Product: Default Item         | General      | INR     0.00 | InStock=false
