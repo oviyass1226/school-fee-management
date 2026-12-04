@@ -1,0 +1,26 @@
+Order fulfilled: MOUSE-02 x4 (remaining: 16)
+  [AUDIT] SKU=MOUSE-02, rawQty=4, status=SUCCESS
+
+  [AUDIT] SKU=LAPTOP-01, rawQty=10, status=FAILED
+Handled (InsufficientStockException): Cannot fulfill 10 units of LAPTOP-01 (available: 5)
+  Caused by: java.lang.IllegalStateException: Warehouse stock threshold exceeded for LAPTOP-01
+InsufficientStockException: Cannot fulfill 10 units of LAPTOP-01 (available: 5)
+	at OrderProcessor.processOrder(OrderProcessor.java:24)
+	at OrderProcessor.main(OrderProcessor.java:59)
+Caused by: java.lang.IllegalStateException: Warehouse stock threshold exceeded for LAPTOP-01
+	... 2 more
+
+  [AUDIT] SKU=MOUSE-02, rawQty=abc, status=FAILED
+Handled (InvalidQuantityException): Invalid numeric quantity: 'abc'
+  Caused by: java.lang.NumberFormatException: For input string: "abc"
+InvalidQuantityException: Invalid numeric quantity: 'abc'
+	at OrderProcessor.parseQuantity(OrderProcessor.java:45)
+	at OrderProcessor.processOrder(OrderProcessor.java:21)
+	at OrderProcessor.main(OrderProcessor.java:59)
+Caused by: java.lang.NumberFormatException: For input string: "abc"
+	at java.base/java.lang.NumberFormatException.forInputString(NumberFormatException.java:67)
+	at java.base/java.lang.Integer.parseInt(Integer.java:529)
+	at java.base/java.lang.Integer.parseInt(Integer.java:626)
+	at OrderProcessor.parseQuantity(OrderProcessor.java:39)
+	... 2 more
+
