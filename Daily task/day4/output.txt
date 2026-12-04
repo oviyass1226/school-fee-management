@@ -1,0 +1,27 @@
+=== 1. Compile with debug symbols (javac -g --release 21) ===
+$ javac -g -Xlint:all --release 21 -d out model/BankAccount.java service/BankService.java app/BankApp.java
+(Compiled with 0 errors and 0 warnings)
+
+=== 2. Run app.BankApp ===
+$ java -cp out app.BankApp
+=== Accounts Created (Chained Constructors) ===
+Static totalAccountsCreated: 3
+BankAccount[no=ACC1001, holder=Aarav Sharma, type=SAVINGS, balance=0.00]
+BankAccount[no=ACC1002, holder=Diya Nair, type=SAVINGS, balance=5000.00]
+BankAccount[no=ACC1003, holder=Karthik Verma, type=CURRENT, balance=12000.00]
+
+=== Validated Deposit & Withdraw ===
+After +2500.00 deposit to ACC1001 : BankAccount[no=ACC1001, holder=Aarav Sharma, type=SAVINGS, balance=2500.00]
+After full-balance 2500.00 withdraw : BankAccount[no=ACC1001, holder=Aarav Sharma, type=SAVINGS, balance=0.00]
+After 3000.00 transfer ACC1003 -> ACC1002:
+  BankAccount[no=ACC1003, holder=Karthik Verma, type=CURRENT, balance=9000.00]
+  BankAccount[no=ACC1002, holder=Diya Nair, type=SAVINGS, balance=8000.00]
+
+=== Validation Guards ===
+Negative deposit rejected : Deposit amount must be positive: -100.0
+Overdraft withdraw rejected: Insufficient funds. Requested: 99999.00, Available: 8000.00
+
+=== equals() & hashCode() Check ===
+acc2.equals(duplicateRef)      : true
+Same hashCode                  : true
+HashSet size after adding dup  : 3
