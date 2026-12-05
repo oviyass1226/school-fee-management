@@ -18,6 +18,13 @@
 4. Prepare a `.gitignore` suitable for a Java/Maven project.
 5. Connect to a remote repository and demonstrate push and pull operations.
 
+### Assignment 4 — Maven, IDE, and Debugging
+1. Create a Maven Java project using the standard directory structure.
+2. Add one external dependency and explain why the project requires it.
+3. Run Maven compile, test, and package phases.
+4. Write a program with a logical defect, use breakpoints and variable inspection to identify it, and document the correction.
+5. Inspect a supplied or self-created stack trace and identify the exception type, likely source, and next debugging step.
+
 ---
 
 ## Folder Structure
@@ -36,6 +43,13 @@ HCL Assignment/
 ├── Assignment3/
 │   ├── StudentRecordApp.java
 │   ├── .gitignore
+│   ├── sample_output.txt
+│   └── README.md
+├── Assignment4/
+│   ├── pom.xml
+│   ├── .gitignore
+│   ├── src/main/java/com/hcl/assignment4/FeeDiscountCalculator.java
+│   ├── src/test/java/com/hcl/assignment4/FeeDiscountCalculatorTest.java
 │   ├── sample_output.txt
 │   └── README.md
 ├── Explanation.md
@@ -60,4 +74,10 @@ java -cp out/a2 Assignment2App
 ```powershell
 javac --release 21 -d out/a3 "Assignment3/StudentRecordApp.java"
 java -cp out/a3 StudentRecordApp
+```
+
+### Assignment 4
+```powershell
+mvn -f "Assignment4/pom.xml" clean compile test package
+java -jar "Assignment4/target/assignment4-maven-debugging-1.0.0.jar"
 ```
