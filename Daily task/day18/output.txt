@@ -1,0 +1,12 @@
+=== 1. Stack Trace #1: NullPointerException ===
+java.lang.NullPointerException: Cannot invoke "String.toUpperCase()" because "email" is null
+	at DebuggingPracticeApp.printUpperEmailBuggy(DebuggingPracticeApp.java:34)
+	at DebuggingPracticeApp.main(DebuggingPracticeApp.java:16)
+Fixed lookup S999: N/A
+
+=== 2. Stack Trace #2: ArithmeticException ===
+java.lang.ArithmeticException: / by zero
+	at DebuggingPracticeApp.computeInstallmentBuggy(DebuggingPracticeApp.java:43)
+	at DebuggingPracticeApp.main(DebuggingPracticeApp.java:24)
+Fixed installment (0 months): 15000
+Fixed installment (3 months): 5000
