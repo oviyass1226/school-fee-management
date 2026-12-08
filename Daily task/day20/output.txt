@@ -1,0 +1,19 @@
+Day 20 - Joins & Aggregations Deliverable Summary
+--------------------------------------------------
+SQL Script: Daily task/day20/required files/ecommerce_joins_aggregations.sql
+
+Schema: ecommerce_analytics (categories, suppliers, products, customers, orders, order_items, staff)
+10 Reporting Queries Included:
+  Q1: Customers with no orders (LEFT JOIN + IS NULL)
+  Q2: Revenue per category (JOIN + GROUP BY + SUM)
+  Q3: Categories with avg order line value > 2000 (HAVING)
+  Q4: Employee-manager pairs (SELF JOIN on staff)
+  Q5: Full list of products and suppliers (UNION)
+  Q6: Top 3 customers by total spend
+  Q7: Order count and spend per customer (LEFT JOIN + COALESCE)
+  Q8: Suppliers with no products (LEFT JOIN + IS NULL)
+  Q9: Best-selling products by quantity sold
+  Q10: Monthly order summary (DATE_FORMAT + COUNT + SUM)
+
+Run against local MySQL:
+  mysql -u root -p < "Daily task/day20/required files/ecommerce_joins_aggregations.sql"
