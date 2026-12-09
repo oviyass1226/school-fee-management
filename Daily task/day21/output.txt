@@ -1,0 +1,13 @@
+Day 21 - Transactions & Row Locking Deliverable Summary
+-------------------------------------------------------
+SQL Script: Daily task/day21/required files/bank_transfer_transactions.sql
+
+Scenarios Covered:
+1. Successful Transfer (COMMIT): A101 (10000 -> 8000), A102 (5000 -> 7000)
+2. Forced Failure (ROLLBACK): Partial credit reverted; balances remain 8000 / 7000
+3. Lost Update Fix (2 MySQL Sessions):
+   - Without FOR UPDATE: Session 2 overwrites Session 1's update (lost update)
+   - With SELECT ... FOR UPDATE: Session 2 blocks until Session 1 COMMITs, reading 7000 and updating to 6500
+
+Run against local MySQL:
+  mysql -u root -p < "Daily task/day21/required files/bank_transfer_transactions.sql"
