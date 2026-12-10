@@ -25,6 +25,14 @@
 4. Write a program with a logical defect, use breakpoints and variable inspection to identify it, and document the correction.
 5. Inspect a supplied or self-created stack trace and identify the exception type, likely source, and next debugging step.
 
+### Assignment 5 — SQL and Database
+1. Design `Student`, `Course`, and `Enrollment` tables with primary keys and foreign-key relationships.
+2. Insert at least ten student records and five course records.
+3. Write `SELECT` queries using `WHERE`, `IN`, `BETWEEN`, and `LIKE`.
+4. Write `INNER JOIN` and `LEFT JOIN` queries to display student-course information.
+5. Use `GROUP BY`, `HAVING`, `COUNT`, and `AVG` to produce a course-wise report.
+6. Demonstrate a transaction using `COMMIT` and `ROLLBACK` in a test database.
+
 ---
 
 ## Folder Structure
@@ -50,6 +58,10 @@ HCL Assignment/
 │   ├── .gitignore
 │   ├── src/main/java/com/hcl/assignment4/FeeDiscountCalculator.java
 │   ├── src/test/java/com/hcl/assignment4/FeeDiscountCalculatorTest.java
+│   ├── sample_output.txt
+│   └── README.md
+├── Assignment5/
+│   ├── student_course_db.sql
 │   ├── sample_output.txt
 │   └── README.md
 ├── Explanation.md
@@ -80,4 +92,9 @@ java -cp out/a3 StudentRecordApp
 ```powershell
 mvn -f "Assignment4/pom.xml" clean compile test package
 java -jar "Assignment4/target/assignment4-maven-debugging-1.0.0.jar"
+```
+
+### Assignment 5
+```powershell
+mysql -u root -p < "Assignment5/student_course_db.sql"
 ```

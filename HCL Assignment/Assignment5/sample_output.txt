@@ -1,0 +1,14 @@
+Assignment 5 — SQL and Database Deliverable Summary
+---------------------------------------------------
+SQL Script: HCL Assignment/Assignment5/student_course_db.sql
+Database  : college_db (tables: Student, Course, Enrollment with PKs and FKs)
+
+Seed Data : 10 Student rows, 5 Course rows, 10 Enrollment rows
+Queries   :
+  - WHERE, IN, BETWEEN, LIKE filtering on Student
+  - INNER JOIN (enrolled students) and LEFT JOIN (all students including unenrolled)
+  - Course-wise report using GROUP BY, HAVING, COUNT, and AVG
+  - Transaction demo: COMMIT (new enrollment 1011) and ROLLBACK (reverted GPA update)
+
+Run against local MySQL:
+  mysql -u root -p < "HCL Assignment/Assignment5/student_course_db.sql"
