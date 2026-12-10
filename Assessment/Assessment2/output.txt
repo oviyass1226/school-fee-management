@@ -1,0 +1,171 @@
+
+QUESTION 2 – SQL DATABASE APPLICATION DEVELOPMENT
+
+Title: Online Course Enrollment and Analytics Management System
+
+Database Name: CourseEnrollmentDB
+Database: MySQL 8.0
+
+
+==================================================
+1. TABLE CREATION
+==================================================
+
+Four tables created successfully:
+
+1. Student
+2. Course
+3. Enrollment
+4. Payment
+
+Constraints implemented:
+- PRIMARY KEY
+- FOREIGN KEY
+- UNIQUE
+- NOT NULL
+- CHECK
+
+
+==================================================
+2. DATA INSERTION
+==================================================
+
+Records inserted successfully:
+
+Student table     : 10 records
+Course table      : 5 records
+Enrollment table  : 15 records
+Payment table     : 15 records
+
+Total records inserted: 45
+
+
+==================================================
+3. SQL QUERY EXECUTION RESULTS
+==================================================
+
+TASK 3 – WHERE CLAUSE
+Retrieved students belonging to the CSE department.
+Expected records: 4
+
+TASK 4 – BETWEEN OPERATOR
+Retrieved courses with fees between Rs. 5,000 and
+Rs. 20,000.
+Expected records: 5
+
+TASK 5 – INNER JOIN
+Retrieved student enrollment details.
+Expected records: 15
+
+TASK 6 – LEFT JOIN
+Retrieved all students, including students without
+enrollments.
+Expected records: 15
+
+TASK 7 – GROUP BY
+Generated course-wise enrollment count.
+
+Expected result:
+Java Programming       : 4
+Python Programming    : 3
+Database Management   : 3
+Web Development       : 3
+Data Analytics        : 2
+
+TASK 8 – HAVING CLAUSE
+Retrieved courses having more than 3 enrollments.
+
+Expected result:
+Java Programming      : 4 enrollments
+
+TASK 9 – SUM AGGREGATE
+Calculated total revenue from successful payments.
+
+Total Successful Revenue: Rs. 1,14,000.00
+
+
+==================================================
+4. VIEW CREATION
+==================================================
+
+View created successfully:
+
+View Name: StudentCourseView
+
+The view displays:
+- Student Name
+- Course Name
+- Enrollment Date
+- Payment Status
+
+View retrieval executed successfully.
+
+
+==================================================
+5. INDEX CREATION
+==================================================
+
+Index created successfully:
+
+Index Name: idx_student_enrollment
+Table Name: Enrollment
+Indexed Column: student_id
+
+Purpose:
+To improve searching of enrollment records using
+student_id.
+
+
+==================================================
+6. TRANSACTION CONTROL
+==================================================
+
+COMMIT:
+Updated payment amount for payment_id 401 from
+Rs. 10,000 to Rs. 11,000.
+
+The transaction was committed successfully.
+
+ROLLBACK:
+Performed another update on payment_id 401.
+
+The update was rolled back successfully.
+The committed amount of Rs. 11,000 remained unchanged.
+
+
+==================================================
+7. STUDENTS WITH INCOMPLETE PAYMENTS
+==================================================
+
+Retrieved students whose payment status is PENDING
+or FAILED.
+
+Expected records: 5
+
+Payment statuses identified:
+- PENDING
+- FAILED
+
+
+==================================================
+8. CONCLUSION
+==================================================
+
+The Online Course Enrollment and Analytics Management
+System database was successfully designed and
+implemented using MySQL.
+
+All four tables were created with appropriate
+constraints, and sample records were inserted.
+
+SQL queries using WHERE, BETWEEN, INNER JOIN,
+LEFT JOIN, GROUP BY, HAVING, SUM, VIEW, INDEX,
+COMMIT and ROLLBACK were executed.
+
+The system successfully identifies students with
+incomplete payments and generates course-wise
+enrollment and payment reports.
+
+==================================================
+END OF OUTPUT
+==================================================
