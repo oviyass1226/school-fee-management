@@ -1,0 +1,6 @@
+Pipeline 1 (Total Paid)        | Expected: 64000.00 | Actual: 64000.00 | PASS
+Pipeline 2 (Highest Unpaid)    | Expected: 20000.00 | Actual: 20000.00 | PASS
+Pipeline 3 (Grade 8 Avg)       | Expected: 11000.00 | Actual: 11000.00 | PASS
+Pipeline 3 (Grade 9 Avg)       | Expected: 16000.00 | Actual: 16000.00 | PASS
+Pipeline 3 (Grade 10 Avg)      | Expected: 21000.00 | Actual: 21000.00 | PASS
+All 3 Stream pipelines verified against known answers!
