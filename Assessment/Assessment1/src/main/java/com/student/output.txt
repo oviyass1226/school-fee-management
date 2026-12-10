@@ -1,0 +1,106 @@
+===== ALL STUDENT RECORDS =====
+101 | Arun | CSE | 85.00%
+102 | Priya | ECE | 91.67%
+103 | Karthik | IT | 69.00%
+104 | Divya | CSE | 81.67%
+105 | Rahul | ECE | 57.67%
+106 | Sneha | IT | 95.00%
+107 | Vijay | CSE | 72.33%
+108 | Meena | ECE | 87.67%
+109 | Ajay | IT | 82.33%
+110 | Kavya | CSE | 64.33%
+
+===== STUDENTS ABOVE 75% =====
+Arun - 85.00%
+Priya - 91.67%
+Divya - 81.67%
+Sneha - 95.00%
+Meena - 87.67%
+Ajay - 82.33%
+
+===== AVERAGE STUDENT PERCENTAGE =====
+Average Percentage: 78.67%
+
+===== TOPPER =====
+Student Name: Sneha
+Department: IT
+Total Marks: 285.0
+Percentage: 95.00%
+
+===== DEPARTMENT-WISE STUDENTS =====
+
+Department: CSE
+Arun
+Divya
+Vijay
+Kavya
+
+Department: ECE
+Priya
+Rahul
+Meena
+
+Department: IT
+Karthik
+Sneha
+Ajay
+
+===== STUDENTS SORTED BY TOTAL MARKS =====
+Sneha - 285.0 marks
+Priya - 275.0 marks
+Meena - 263.0 marks
+Arun - 255.0 marks
+Ajay - 247.0 marks
+Divya - 245.0 marks
+Vijay - 217.0 marks
+Karthik - 207.0 marks
+Kavya - 193.0 marks
+Rahul - 173.0 marks
+
+===== TOP 3 STUDENTS =====
+Sneha - 285.0 marks - 95.00%
+Priya - 275.0 marks - 91.67%
+Meena - 263.0 marks - 87.67%
+
+===== SEARCH STUDENT =====
+Student record not found!
+
+===== DEPARTMENT PERFORMANCE REPORT =====
+
+Department: CSE
+Number of Students: 4
+Average Percentage: 75.83%
+Topper: Arun
+Topper Percentage: 85.00%
+
+Department: ECE
+Number of Students: 3
+Average Percentage: 79.00%
+Topper: Priya
+Topper Percentage: 91.67%
+
+Department: IT
+Number of Students: 3
+Average Percentage: 82.11%
+Topper: Sneha
+Topper Percentage: 95.00%
+
+===== IMMUTABLE STUDENT RECORDS =====
+Total Students: 10
+
+===== ASYNCHRONOUS REPORT =====
+Generating report in background...
+
+Department: CSE
+Student Count: 4
+Average Percentage: 75.83%
+
+Department: ECE
+Student Count: 3
+Average Percentage: 79.00%
+
+Department: IT
+Student Count: 3
+Average Percentage: 82.11%
+
+Report generation completed!
