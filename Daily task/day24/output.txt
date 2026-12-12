@@ -1,0 +1,19 @@
+[LIFECYCLE] EmailNotificationSender @PostConstruct
+[LIFECYCLE] SmsNotificationSender @PostConstruct
+[LIFECYCLE] NotificationService @PostConstruct
+
+=== 1. Constructor Injection (@Primary vs @Qualifier) ===
+[EMAIL -> aarav@school.edu] Term fee invoice generated.
+[SMS -> aarav@school.edu] Term fee invoice generated.
+
+=== 2. Singleton vs Prototype Identity Hash Codes ===
+Singleton NotificationService #1: 603443293
+Singleton NotificationService #2: 603443293
+Same singleton instance? true
+Prototype Token #1: 2100961961
+Prototype Token #2: 487075464
+Same prototype instance? false
+
+[LIFECYCLE] NotificationService @PreDestroy
+[LIFECYCLE] SmsNotificationSender @PreDestroy
+[LIFECYCLE] EmailNotificationSender @PreDestroy
