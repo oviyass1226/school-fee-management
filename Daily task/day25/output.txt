@@ -1,0 +1,28 @@
+=== 1. Profile: dev (mvn clean package + java -jar) ===
+2026-12-14T21:10:19.070+05:30  INFO 25076 --- [boot-fundamentals-lab] [           main] c.bootlab.BootFundamentalsApplication    : The following 1 profile is active: "dev"
+2026-12-14T21:10:22.038+05:30  INFO 25076 --- [boot-fundamentals-lab] [           main] c.bootlab.BootFundamentalsApplication    : Started BootFundamentalsApplication in 3.709 seconds (process running for 4.38)
+BOUND_SETTINGS -> environmentName=Development | supportEmail=dev-support@school.edu | maxBatchSize=25
+2026-12-14T21:10:22.205+05:30  INFO 25076 --- [boot-fundamentals-lab] [           main] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+
+=== 2. Profile: prod ===
+2026-12-14T21:10:23.817+05:30  INFO 23008 --- [boot-fundamentals-lab] [           main] c.bootlab.BootFundamentalsApplication    : The following 1 profile is active: "prod"
+2026-12-14T21:10:26.634+05:30  INFO 23008 --- [boot-fundamentals-lab] [           main] c.bootlab.BootFundamentalsApplication    : Started BootFundamentalsApplication in 3.535 seconds (process running for 4.25)
+BOUND_SETTINGS -> environmentName=Production | supportEmail=prod-ops@school.edu | maxBatchSize=500
+2026-12-14T21:10:26.794+05:30  INFO 23008 --- [boot-fundamentals-lab] [           main] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+
+=== 3. Auto-Configuration Report (--debug excerpt) ===
+CONDITIONS EVALUATION REPORT
+Positive matches:
+   DispatcherServletAutoConfiguration matched:
+   DispatcherServletAutoConfiguration.DispatcherServletConfiguration matched:
+      - Default DispatcherServlet did not find dispatcher servlet beans (DispatcherServletAutoConfiguration.DefaultDispatcherServletCondition)
+   DispatcherServletAutoConfiguration.DispatcherServletRegistrationConfiguration matched:
+      - DispatcherServlet Registration did not find servlet registration bean (DispatcherServletAutoConfiguration.DispatcherServletRegistrationCondition)
+   DispatcherServletAutoConfiguration.DispatcherServletRegistrationConfiguration#dispatcherServletRegistration matched:
+   HealthEndpointAutoConfiguration matched:
+   WebMvcAutoConfiguration matched:
+   WebMvcAutoConfiguration#formContentFilter matched:
+   WebMvcAutoConfiguration.EnableWebMvcConfiguration#flashMapManager matched:
+   WebMvcAutoConfiguration.EnableWebMvcConfiguration#localeResolver matched:
+   WebMvcAutoConfiguration.EnableWebMvcConfiguration#themeResolver matched:
+   WebMvcAutoConfiguration.EnableWebMvcConfiguration#viewNameTranslator matched:
