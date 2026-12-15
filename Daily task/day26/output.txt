@@ -1,0 +1,11 @@
+Day 26 - REST Design Principles Deliverable Summary
+----------------------------------------------------
+Document: Daily task/day26/required files/school_library_api_design.md
+
+Completed:
+1. School Library REST API Design:
+   - Resources: /api/v1/books, /api/v1/members, /api/v1/loans, /api/v1/reservations
+   - HTTP methods (GET, POST, PUT/PATCH, DELETE) & status codes (200, 201, 204, 400, 404, 409, 422)
+2. Critiqued & Fixed 10 Badly Designed Endpoints:
+   - Replaced verbs in URLs, unsafe GET mutations, query-param payloads, and bulk-delete hazards
+     with noun-based plural RESTful endpoints.
