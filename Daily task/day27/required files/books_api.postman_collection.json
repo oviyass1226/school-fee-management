@@ -1,0 +1,44 @@
+{
+  "info": {
+    "name": "Day 27 - Books API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "List / Search Books",
+      "request": { "method": "GET", "url": "http://localhost:8085/api/books?title=Java" }
+    },
+    {
+      "name": "Create Book (201 + Location)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Java Concurrency in Practice\",\"author\":\"Brian Goetz\",\"publishedYear\":2006}"
+        },
+        "url": "http://localhost:8085/api/books"
+      }
+    },
+    {
+      "name": "Get Book By ID",
+      "request": { "method": "GET", "url": "http://localhost:8085/api/books/1" }
+    },
+    {
+      "name": "Update Book",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Effective Java (3rd Ed)\",\"author\":\"Joshua Bloch\",\"publishedYear\":2018}"
+        },
+        "url": "http://localhost:8085/api/books/1"
+      }
+    },
+    {
+      "name": "Delete Book (204)",
+      "request": { "method": "DELETE", "url": "http://localhost:8085/api/books/2" }
+    }
+  ]
+}
