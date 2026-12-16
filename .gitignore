@@ -1,1 +1,18 @@
 project/target/
+backend/target/
+target/
+.idea/
+*.iml
+.vscode/
+*.log
+.env
+*.env
+
+# ZIP backup files
+*.zip
+*.zip.zip
+
+# Project explanation and guide documents
+PROJECT_DOCUMENTATION.md
+DEMO_AND_VIVA_GUIDE.md
+ARCHITECTURE_DIAGRAMS.md
