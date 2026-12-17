@@ -33,6 +33,14 @@
 5. Use `GROUP BY`, `HAVING`, `COUNT`, and `AVG` to produce a course-wise report.
 6. Demonstrate a transaction using `COMMIT` and `ROLLBACK` in a test database.
 
+### Assignment 6 — Spring Core, Spring Boot, and REST
+1. Develop a Spring Boot REST service for managing student records.
+2. Separate controller, service, repository, entity, and DTO responsibilities.
+3. Implement `GET`, `POST`, `PUT`, `PATCH`, and `DELETE` operations where appropriate.
+4. Validate incoming data using Bean Validation and `@Valid`.
+5. Implement centralized error handling using `@ControllerAdvice`.
+6. Document the API endpoints and request/response formats using OpenAPI.
+
 ---
 
 ## Folder Structure
@@ -62,6 +70,13 @@ HCL Assignment/
 │   └── README.md
 ├── Assignment5/
 │   ├── student_course_db.sql
+│   ├── sample_output.txt
+│   └── README.md
+├── Assignment6/
+│   ├── pom.xml
+│   ├── .gitignore
+│   ├── src/main/java/com/hcl/assignment6/...
+│   ├── src/test/java/com/hcl/assignment6/StudentControllerTest.java
 │   ├── sample_output.txt
 │   └── README.md
 ├── Explanation.md
@@ -97,4 +112,10 @@ java -jar "Assignment4/target/assignment4-maven-debugging-1.0.0.jar"
 ### Assignment 5
 ```powershell
 mysql -u root -p < "Assignment5/student_course_db.sql"
+```
+
+### Assignment 6
+```powershell
+mvn -f "Assignment6/pom.xml" clean test
+mvn -f "Assignment6/pom.xml" spring-boot:run
 ```
