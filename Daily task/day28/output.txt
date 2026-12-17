@@ -1,0 +1,11 @@
+GET /api/books/1 (Accept: application/json) -> 200
+{"id":1,"authorId":1,"title":"Effective Java","authorName":"Joshua Bloch","publishedYear":2018}
+
+GET /api/books/1 (Accept: application/xml) -> 200
+<Book><id>1</id><authorId>1</authorId><title>Effective Java</title><authorName>Joshua Bloch</authorName><publishedYear>2018</publishedYear></Book>
+
+PATCH /api/books/1 -> 200
+{"id":1,"authorId":1,"title":"Effective Java","authorName":"Joshua Bloch","publishedYear":2024}
+
+GET /api/authors/1/books -> 200
+[{"id":1,"authorId":1,"title":"Effective Java","authorName":"Joshua Bloch","publishedYear":2024},{"id":2,"authorId":1,"title":"Java Puzzlers","authorName":"Joshua Bloch","publishedYear":2005}]
