@@ -1,0 +1,5 @@
+POST /api/books (valid) -> 201
+{"id":1,"title":"Effective Java","author":"Joshua Bloch","isbn":"978-0134685991","publishedYear":2018}
+
+POST /api/books (invalid) -> 400
+{"type":"https://api.books.local/errors/validation","title":"Validation Error","status":400,"detail":"Request validation failed","instance":"/api/books","errors":[{"message":"Title is required","field":"title"},{"message":"Published year must be >= 1450","field":"publishedYear"},{"message":"ISBN must be a valid 10-digit or 13-digit number (hyphens allowed)","field":"isbn"},{"message":"Author is required","field":"author"}]}
