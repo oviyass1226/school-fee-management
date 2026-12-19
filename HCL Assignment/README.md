@@ -41,6 +41,13 @@
 5. Implement centralized error handling using `@ControllerAdvice`.
 6. Document the API endpoints and request/response formats using OpenAPI.
 
+### Assignment 7 — Spring Security and JWT
+1. Draw and explain the login-to-protected-request flow for a token-based application.
+2. Configure one public endpoint and at least two protected endpoints.
+3. Implement role-based authorization for two roles, such as `ADMIN` and `STUDENT`.
+4. Explain token expiry, signature validation, and refresh-token risks.
+5. Review a sample security configuration and list at least five possible weaknesses or missing controls.
+
 ---
 
 ## Folder Structure
@@ -77,6 +84,13 @@ HCL Assignment/
 │   ├── .gitignore
 │   ├── src/main/java/com/hcl/assignment6/...
 │   ├── src/test/java/com/hcl/assignment6/StudentControllerTest.java
+│   ├── sample_output.txt
+│   └── README.md
+├── Assignment7/
+│   ├── pom.xml
+│   ├── .gitignore
+│   ├── src/main/java/com/hcl/assignment7/...
+│   ├── src/test/java/com/hcl/assignment7/SecurityIntegrationTest.java
 │   ├── sample_output.txt
 │   └── README.md
 ├── Explanation.md
@@ -118,4 +132,10 @@ mysql -u root -p < "Assignment5/student_course_db.sql"
 ```powershell
 mvn -f "Assignment6/pom.xml" clean test
 mvn -f "Assignment6/pom.xml" spring-boot:run
+```
+
+### Assignment 7
+```powershell
+mvn -f "Assignment7/pom.xml" clean test
+mvn -f "Assignment7/pom.xml" spring-boot:run
 ```
