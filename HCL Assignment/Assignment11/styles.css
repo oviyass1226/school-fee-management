@@ -1,0 +1,88 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.site-header {
+    background-color: #1e293b;
+    padding: 0.85rem 1rem;
+}
+
+.navbar-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.brand {
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 1.125rem;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-list a {
+    color: #e2e8f0;
+    text-decoration: none;
+}
+
+.nav-list a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.profile-card,
+.form-card {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.site-footer {
+    text-align: center;
+    padding: 1rem;
+    margin-top: 2rem;
+    border-top: 1px solid #cbd5e1;
+    background-color: #ffffff;
+    color: #475569;
+}
+
+/* Mobile viewport adjustments */
+@media (max-width: 576px) {
+    .navbar-flex {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .profile-card,
+    .form-card {
+        padding: 1rem;
+    }
+}
+
+/* Desktop viewport adjustments */
+@media (min-width: 992px) {
+    .profile-card,
+    .form-card {
+        padding: 1.75rem;
+    }
+}
