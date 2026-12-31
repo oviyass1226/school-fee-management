@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 12 — JavaScript Fundamentals</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; }
+        .card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 1rem; margin-bottom: 1.25rem; }
+        label { display: block; margin-top: 0.5rem; font-weight: 600; }
+        input { width: 100%; padding: 0.5rem; margin-top: 0.25rem; box-sizing: border-box; }
+        button { margin-top: 0.75rem; padding: 0.5rem 1rem; cursor: pointer; }
+        ul { padding-left: 1.25rem; }
+        li { margin: 0.4rem 0; }
+    </style>
+</head>
+<body>
+    <h1>Student Marks &amp; Async Fetch</h1>
+
+    <section class="card">
+        <h2>1. Student Mark Form</h2>
+        <form id="grade-form">
+            <label for="studentName">Student Name</label>
+            <input id="studentName" type="text" required minlength="2">
+
+            <label for="studentMark">Mark (0–100)</label>
+            <input id="studentMark" type="number" min="0" max="100" required>
+
+            <button type="submit">Check Result</button>
+        </form>
+        <p id="result-text" aria-live="polite"></p>
+    </section>
+
+    <section class="card">
+        <h2>2. Dynamic List (Event Delegation)</h2>
+        <ul id="student-list"></ul>
+    </section>
+
+    <section class="card">
+        <h2>3. Async JSON Fetch</h2>
+        <button id="load-btn" type="button">Fetch Sample Students</button>
+        <p id="fetch-status" aria-live="polite">Idle</p>
+        <pre id="fetch-output"></pre>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+</html>
