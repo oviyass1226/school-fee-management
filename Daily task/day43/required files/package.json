@@ -1,0 +1,16 @@
+{
+  "name": "day43-async-json-report",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Asynchronous JavaScript fetch client and JSON report generator",
+  "scripts": {
+    "start": "node report.js",
+    "test": "node report.test.mjs",
+    "lint": "eslint .",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "eslint": "^9.17.0",
+    "prettier": "^3.4.2"
+  }
+}

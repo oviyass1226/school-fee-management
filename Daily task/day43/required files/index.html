@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Async API Dashboard</title>
+</head>
+<body>
+    <main>
+        <h1>Spring Boot API Dashboard</h1>
+        <button id="load-btn" type="button">Load All (Promise.all)</button>
+        <button id="slow-btn" type="button">Start Slow Request</button>
+        <button id="cancel-btn" type="button">Cancel Request</button>
+        <p id="status" aria-live="polite">Idle</p>
+        <pre id="output"></pre>
+    </main>
+    <script type="module" src="apiClient.js"></script>
+</body>
+</html>
